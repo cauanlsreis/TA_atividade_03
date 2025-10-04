@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Socket.IO - Atividade 03</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 Dashboard em Tempo Real</h1>
+            <p>Monitoramento de usuários e rooms com Socket.IO</p>
+        </header>
+
+        <main>
+            <!-- Informações principais -->
+            <section class="info-section">
+                <div class="info-card">
+                    <h2>Usuários Conectados</h2>
+                    <div class="number" id="connectedUsers">0</div>
+                </div>
+
+                <div class="info-card">
+                    <h2>Room Mais Popular</h2>
+                    <div class="room-info">
+                        <div class="room-name" id="popularRoomName">Nenhuma</div>
+                        <div class="room-count" id="popularRoomCount">0 usuários</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Controle de rooms -->
+            <section class="control-section">
+                <h2>Entrar em uma Room</h2>
+                <div class="controls">
+                    <input type="text" id="roomInput" placeholder="Nome da room">
+                    <button id="joinBtn">Entrar</button>
+                    <button id="leaveBtn" disabled>Sair</button>
+                </div>
+                <p>Room atual: <span id="currentRoom">Nenhuma</span></p>
+            </section>
+
+            <!-- Lista de rooms ativas -->
+            <section class="rooms-section">
+                <h2>Ranking das Rooms</h2>
+                <div id="roomsList">
+                    <p>Nenhuma room ativa</p>
+                </div>
+            </section>
+
+            <!-- Gráfico (Extra) -->
+            <section class="chart-section">
+                <h2>Gráfico de Usuários por Room</h2>
+                <div class="chart-container">
+                    <canvas id="roomChart"></canvas>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Alerta (Extra) -->
+    <div class="alert" id="alert" style="display: none;">
+        <div class="alert-content">
+            <span class="alert-icon">🚨</span>
+            <span class="alert-message" id="alertMessage"></span>
+            <button class="alert-close" onclick="closeAlert()">×</button>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
